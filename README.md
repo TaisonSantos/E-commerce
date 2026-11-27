@@ -85,10 +85,8 @@ src/
 Durante o desenvolvimento deste projeto, foram praticados conceitos como componentizacao, gerenciamento de estado com Context API, consumo de APIs externas, rotas com React Router, manipulacao de formularios e criacao de interfaces responsivas com Tailwind CSS.
 
 ## Melhorias futuras
-
+- implementar Carrinho por usuarios *USER[A]* -> carrinho => [A], porque por enquanto é tudo persistido no LOCALSTORAGE não por usuario....
 - Implementar autenticacao completa no login
 - Melhorar a validacao dos formularios
-- Criar mensagens de sucesso e erro para o usuario
-- Fazer deploy da aplicacao
 
 

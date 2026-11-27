@@ -26,7 +26,7 @@ export function Footer() {
 
           <div className="flex gap-4 mt-4 text-2xl">
             <a
-              href="https://github.com/Tailson-Santos"
+              href="https://github.com/TaisonSantos"
               target="_blank"
               rel="noreferrer"
               className="hover:scale-110 transition"
@@ -35,7 +35,7 @@ export function Footer() {
             </a>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/tailson-moraes-355b49451/"
               target="_blank"
               rel="noreferrer"
               className="hover:scale-110 transition"
@@ -44,7 +44,7 @@ export function Footer() {
             </a>
 
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/tailson.dev?cnvx=MTY0ejhmeXd2dTJ0Ng=="
               target="_blank"
               rel="noreferrer"
               className="hover:scale-110 transition"
@@ -80,9 +80,9 @@ export function Footer() {
 
         <div>
           <h3 className="font-semibold mb-3">Contato</h3>
-
-          <p>contato@fakestore.com</p>
-          <p>(71) 99999-9999</p>
+          <span>Email:</span>
+          <p>contato@tailson.dev</p>
+          <span>Fone:</span><a href="https://wa.me/5571987872932" target="_blank" rel="noopener noreferrer"><p>(71)98787-2932</p></a>
         </div>
       </div>
 
