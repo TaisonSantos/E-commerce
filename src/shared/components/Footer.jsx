@@ -81,8 +81,8 @@ export function Footer() {
         <div>
           <h3 className="font-semibold mb-3">Contato</h3>
 
-          <p>contato@fakestore.com</p>
-          <p>(71) 99999-9999</p>
+          <p>contato@tailson.dev</p>
+          <p>(71)98787-2932</p>
         </div>
       </div>
 
@@ -95,7 +95,7 @@ export function Footer() {
           text-gray-600
         "
       >
-        © {new Date().getFullYear()} FakeStore - Desenvolvido com React.
+        © {new Date().getFullYear()} FakeStore - Desenvolvido com React/Supabase/Vvercel.
       </div>
     </footer>
   );
