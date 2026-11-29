@@ -1,101 +1,186 @@
+
 import { Link } from "react-router-dom";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaEnvelope,
+  FaWhatsapp,
+  FaArrowUp,
+} from "react-icons/fa";
+
+const redesSociais = [
+  {
+    nome: "GitHub",
+    url: "https://github.com/Tailson-Santos",
+    Icone: FaGithub,
+  },
+  {
+    nome: "LinkedIn",
+    url: "https://www.linkedin.com",
+    Icone: FaLinkedin,
+  },
+  {
+    nome: "Instagram",
+    url: "https://www.instagram.com",
+    Icone: FaInstagram,
+  },
+];
+
+const navegacao = [
+  { nome: "Início", caminho: "/" },
+  { nome: "Carrinho", caminho: "/carrinho" },
+  { nome: "Login", caminho: "/login" },
+];
 
 export function Footer() {
+  const ano = new Date().getFullYear();
+
   return (
-    <footer className="bg-[var(--color-muted)] border-t">
-      <div
-        className="
-          max-w-7xl
-          mx-auto
-          px-6
-          py-8
-          flex
-          flex-col
-          md:flex-row
-          justify-between
-          gap-8
-        "
-      >
-        <div>
-          <h2 className="text-xl font-bold">FakeStore</h2>
+    <footer className="bg-[var(--color-muted)] border-t border-gray-200">
+      <div className="max-w-7xl mx-auto px-6 py-14">
 
-          <p className="text-gray-600 mt-2 max-w-sm">
-            Projeto desenvolvido com React, Context API e consumo de API.
-          </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
 
-          <div className="flex gap-4 mt-4 text-2xl">
-            <a
-              href="https://github.com/Tailson-Santos"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:scale-110 transition"
+          {/* Identidade */}
+          <div>
+            <Link
+              to="/"
+              className="inline-block text-2xl font-bold tracking-tight text-gray-900"
             >
-              <FaGithub />
-            </a>
+              Fake<span className="text-green-600">Store</span>.
+            </Link>
 
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:scale-110 transition"
-            >
-              <FaLinkedin />
-            </a>
+            <p className="text-gray-600 text-sm leading-relaxed mt-4 max-w-sm">
+              Uma experiência de compra simples e intuitiva,
+              desenvolvida com tecnologias modernas do ecossistema React.
+            </p>
 
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:scale-110 transition"
+            {/* Redes sociais */}
+            <div className="flex items-center gap-3 mt-6">
+              {redesSociais.map(({ nome, url, Icone }) => (
+                <a
+                  key={nome}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={nome}
+                  className="
+                    w-10 h-10
+                    flex items-center justify-center
+                    rounded-full
+                    bg-white
+                    text-gray-600
+                    border border-gray-200
+                    hover:bg-green-600
+                    hover:text-white
+                    hover:border-green-600
+                    hover:-translate-y-1
+                    transition-all duration-300
+                  "
+                >
+                  <Icone size={17} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Navegação */}
+          <div>
+            <h3 className="font-semibold text-gray-900 mb-5">
+              Navegação
+            </h3>
+
+            <ul className="flex flex-col gap-3">
+              {navegacao.map((item) => (
+                <li key={item.caminho}>
+                  <Link
+                    to={item.caminho}
+                    className="
+                      text-sm text-gray-600
+                      hover:text-green-600
+                      hover:translate-x-1
+                      inline-block
+                      transition-all duration-200
+                    "
+                  >
+                    {item.nome}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contato */}
+          <div>
+            <h3 className="font-semibold text-gray-900 mb-5">
+              Entre em contato
+            </h3>
+
+            <div className="flex flex-col gap-4">
+
+              <a
+                href="mailto:contato@tailson.dev"
+                className="flex items-center gap-3 text-sm text-gray-600 hover:text-green-600 transition"
+              >
+                <FaEnvelope className="text-green-600" size={17} />
+                contato@tailson.dev
+              </a>
+
+              <a
+                href="https://wa.me/5571987872932"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-gray-600 hover:text-green-600 transition"
+              >
+                <FaWhatsapp className="text-green-600" size={19} />
+                (71) 98787-2932
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+
+        {/* Separador */}
+        <div className="border-t border-gray-200 mt-12 pt-6">
+
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+
+            <p className="text-sm text-gray-500 text-center">
+              © {ano} FakeStore. Todos os direitos reservados.
+            </p>
+
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              Desenvolvido com
+              <span className="font-semibold text-gray-700">
+                React
+              </span>
+              <span className="text-green-600">♥</span>
+            </div>
+
+            <button
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
+              }
+              aria-label="Voltar ao topo"
+              className="
+                flex items-center gap-2
+                text-sm text-gray-600
+                hover:text-green-600
+                transition
+              "
             >
-              <FaInstagram />
-            </a>
+              Voltar ao topo
+              <FaArrowUp size={13} />
+            </button>
+
           </div>
         </div>
 
-        <div>
-          <h3 className="font-semibold mb-3">Navegacao</h3>
-
-          <ul className="flex flex-col gap-2">
-            <li>
-              <Link to="/" className="hover:text-green-700">
-                Home
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/carrinho" className="hover:text-green-700">
-                Carrinho
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/login" className="hover:text-green-700">
-                Login
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="font-semibold mb-3">Contato</h3>
-
-          <p>contato@tailson.dev</p>
-          <p>(71)98787-2932</p>
-        </div>
-      </div>
-
-      <div
-        className="
-          border-t
-          text-center
-          py-4
-          text-sm
-          text-gray-600
-        "
-      >
-        © {new Date().getFullYear()} FakeStore - Desenvolvido com React/Supabase/Vvercel.
       </div>
     </footer>
   );
