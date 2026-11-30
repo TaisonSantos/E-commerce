@@ -1,35 +1,46 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
+import { logout as apiLogout } from "../../features/autenticacao/services/auth";
+import {
+  buscarCarrinho,
+  removerItemCarrinho,
+  salvarItemCarrinho,
+  salvarItensCarrinho,
+} from "../../features/carrinho/services/carrinhoService";
 import { fetchApi } from "../../features/produtos/services/fetchApiProdutos";
 import { Loading } from "../../shared/components/Loading";
-import { AppContext } from "./AppContext";
 import { supabase } from "../../services/supabase";
-import { logout as apiLogout } from "../../features/autenticacao/services/auth";
+import { AppContext } from "./AppContext";
+
+function lerCarrinhoLocal(usuarioId) {
+  const chave = `produtosSalvos:${usuarioId ?? "visitante"}`;
+
+  try {
+    const valorSalvo = localStorage.getItem(chave);
+    const dadosSalvos = valorSalvo ? JSON.parse(valorSalvo) : [];
+    return Array.isArray(dadosSalvos) ? dadosSalvos : [];
+  } catch {
+    return [];
+  }
+}
 
 export function AppProvider({ children }) {
   const [frete, setFrete] = useState(0);
   const [produtos, setProduto] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
-
-  const [carrinho, setCarrinho] = useState(() => {
-    const produtosSalvos = localStorage.getItem("produtosSalvos");
-
-    return produtosSalvos
-      ? JSON.parse(produtosSalvos)
-      : [];
-  });
+  const [carrinho, setCarrinho] = useState([]);
+  const [carrinhoLoading, setCarrinhoLoading] = useState(true);
+  const userIdRef = useRef(undefined);
 
   const [pesquisa, setPesquisa] = useState("");
   const [categoriaSelecionada, setCategoriaSelecionada] = useState("");
 
   const categorias = produtos.reduce((acc, produto) => {
-    if (!acc.includes(produto.category)) {
-      acc.push(produto.category);
-    }
-
+    if (!acc.includes(produto.category)) acc.push(produto.category);
     return acc;
   }, []);
 
@@ -38,7 +49,6 @@ export function AppProvider({ children }) {
       ?.trim()
       .toLowerCase()
       .includes(pesquisa.toLowerCase());
-
     const correspondeCategoria =
       !categoriaSelecionada || item.category === categoriaSelecionada;
 
@@ -46,49 +56,136 @@ export function AppProvider({ children }) {
   });
 
   function adicionarCarrinho(produto) {
-    const produtoExiste = carrinho.find(
-      (item) => item.id === produto.id
-    );
+    const itemAtual = carrinho.find((item) => item.id === produto.id);
+    const novoCarrinho = itemAtual
+      ? carrinho.map((item) =>
+          item.id === produto.id
+            ? { ...item, quantidade: item.quantidade + 1 }
+            : item,
+        )
+      : [...carrinho, { ...produto, quantidade: 1 }];
+    const itemSalvo = novoCarrinho.find((item) => item.id === produto.id);
 
-    if (produtoExiste) {
-      const novoCarrinho = carrinho.map((item) => {
-        if (item.id === produto.id) {
-          return {
-            ...item,
-            quantidade: item.quantidade + 1,
-          };
-        }
-
-        return item;
+    setCarrinho(novoCarrinho);
+    if (user) {
+      salvarItemCarrinho(user.id, itemSalvo).catch((error) => {
+        toast.error(`Não foi possível sincronizar o carrinho: ${error.message}`);
       });
-
-      setCarrinho(novoCarrinho);
-    } else {
-      setCarrinho((prev) => [
-        ...prev,
-        {
-          ...produto,
-          quantidade: 1,
-        },
-      ]);
     }
-    toast.success(`${produto.title} adicionado ao carrinho!`)
+    toast.success(`${produto.title} adicionado ao carrinho!`);
   }
 
   function removerCarrinho(id) {
-    const novaLista = carrinho.filter(
-      (produto) => produto.id !== id
+    setCarrinho((itensAtuais) =>
+      itensAtuais.filter((produto) => produto.id !== id),
     );
 
-    setCarrinho(novaLista);
+    if (user) {
+      removerItemCarrinho(user.id, id).catch((error) => {
+        toast.error(`Não foi possível sincronizar a remoção: ${error.message}`);
+      });
+    }
   }
 
   useEffect(() => {
-    localStorage.setItem(
-      "produtosSalvos",
-      JSON.stringify(carrinho)
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        const usuarioAtual = session?.user ?? null;
+        const novoId = usuarioAtual?.id ?? null;
+
+        if (userIdRef.current !== novoId) {
+          userIdRef.current = novoId;
+          setCarrinhoLoading(true);
+        }
+
+        setUser(usuarioAtual);
+        setAuthReady(true);
+      },
     );
-  }, [carrinho]);
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!authReady) return undefined;
+
+    let ativo = true;
+    const usuarioId = user?.id ?? null;
+    setCarrinhoLoading(true);
+
+    async function carregarCarrinho() {
+      if (!usuarioId) {
+        if (ativo) {
+          setCarrinho(lerCarrinhoLocal(null));
+          setCarrinhoLoading(false);
+        }
+        return;
+      }
+
+      try {
+        const itensRemotos = await buscarCarrinho(usuarioId);
+        if (!ativo) return;
+
+        if (itensRemotos.length > 0) {
+          setCarrinho(itensRemotos);
+        } else {
+          // Importa para a conta apenas o carrinho local que já tinha o ID dela.
+          const itensLocais = lerCarrinhoLocal(usuarioId);
+          if (itensLocais.length > 0) {
+            await salvarItensCarrinho(usuarioId, itensLocais);
+            if (!ativo) return;
+          }
+          setCarrinho(itensLocais);
+        }
+      } catch (error) {
+        if (!ativo) return;
+        setCarrinho(lerCarrinhoLocal(usuarioId));
+        toast.error(`Não foi possível carregar o carrinho da conta: ${error.message}`);
+      } finally {
+        if (ativo) setCarrinhoLoading(false);
+      }
+    }
+
+    carregarCarrinho();
+
+    return () => {
+      ativo = false;
+    };
+  }, [authReady, user?.id]);
+
+  useEffect(() => {
+    if (!authReady || carrinhoLoading) return;
+
+    const chaveCarrinho = `produtosSalvos:${user?.id ?? "visitante"}`;
+    localStorage.setItem(chaveCarrinho, JSON.stringify(carrinho));
+  }, [authReady, carrinho, carrinhoLoading, user?.id]);
+
+  useEffect(() => {
+    async function carregarPerfil() {
+      if (!user) {
+        setProfile(null);
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("nome, email")
+          .eq("id", user.id)
+          .single();
+
+        if (error) throw error;
+        setProfile(data);
+      } catch {
+        setProfile({
+          nome: user.user_metadata?.nome || "",
+          email: user.email || "",
+        });
+      }
+    }
+
+    carregarPerfil();
+  }, [user]);
 
   useEffect(() => {
     async function carregarProdutos() {
@@ -96,7 +193,7 @@ export function AppProvider({ children }) {
         const { dados } = await fetchApi();
         setProduto(dados ?? []);
       } catch (error) {
-        console.log(error);
+        console.error(error);
       } finally {
         setLoading(false);
       }
@@ -105,70 +202,16 @@ export function AppProvider({ children }) {
     carregarProdutos();
   }, []);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      console.log("AppProvider: Sessão inicial:", session?.user?.email || "Nenhuma");
-      setUser(session?.user ?? null);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      console.log("AppProvider: Auth change event:", _event, session?.user?.email || "Nenhum");
-      setUser(session?.user ?? null);
-    });
-
-    return () => {
-      subscription.unsubscribe();
-    };
-  }, []);
-
-  useEffect(() => {
-    async function carregarPerfil() {
-      if (user) {
-        console.log("AppProvider: Buscando perfil no Supabase para ID:", user.id);
-        try {
-          const { data, error } = await supabase
-            .from("profiles")
-            .select("nome, email")
-            .eq("id", user.id)
-            .single();
-
-          if (error) {
-            console.warn("AppProvider: Erro ao buscar da tabela profiles, aplicando fallback:", error.message);
-            setProfile({
-              nome: user.user_metadata?.nome || "",
-              email: user.email || "",
-            });
-          } else {
-            console.log("AppProvider: Perfil carregado com sucesso:", data);
-            setProfile(data);
-          }
-        } catch (error) {
-          console.error("AppProvider: Exceção ao buscar perfil:", error);
-          setProfile({
-            nome: user.user_metadata?.nome || "",
-            email: user.email || "",
-          });
-        }
-      } else {
-        setProfile(null);
-      }
-    }
-
-    carregarPerfil();
-  }, [user]);
-
   async function logout() {
     try {
       await apiLogout();
       toast.success("Sessão encerrada!");
     } catch (error) {
-      toast.error("Erro ao fazer logout: " + error.message);
+      toast.error(`Erro ao fazer logout: ${error.message}`);
     }
   }
 
-  if (loading) {
-    return <Loading />;
-  }
+  if (loading || !authReady || carrinhoLoading) return <Loading />;
 
   return (
     <AppContext.Provider
@@ -187,6 +230,7 @@ export function AppProvider({ children }) {
         user,
         profile,
         logout,
+        authReady,
       }}
     >
       {children}

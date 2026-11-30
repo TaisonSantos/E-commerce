@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import { Banner } from "../../../shared/components/Banner";
@@ -7,6 +7,7 @@ import { login } from "../services/auth";
 
 export function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [form, setForm] = useState({
     email: "",
     senha: "",
@@ -29,7 +30,13 @@ export function Login() {
       });
 
       toast.success("Login realizado!");
-      navigate("/");
+      const destino = location.state?.from;
+      navigate(
+        destino
+          ? `${destino.pathname}${destino.search}${destino.hash}`
+          : "/",
+        { replace: true },
+      );
     } catch (error) {
       toast.error(error.message);
     }
