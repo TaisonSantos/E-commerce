@@ -1,11 +1,11 @@
-  import { useState } from "react";
-  import { Link, useNavigate } from "react-router-dom";
-  import { toast } from "react-toastify";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
-  import { Banner } from "../../../shared/components/Banner";
-  import { cadastrar } from "../services/auth";
+import { Banner } from "../../../shared/components/Banner";
+import { cadastrar } from "../services/auth";
 
-  export function Cadastro() {
+export function Cadastro() {
     const navigate = useNavigate();
     const [form, setForm] = useState({
       nome: "",
@@ -47,6 +47,7 @@
             w-full
             md:w-1/2
             min-h-screen
+          relative
             flex
             flex-col
             justify-center
@@ -172,7 +173,14 @@
           >
             Fazer Login
           </Link>
+
+        <a
+          href="#footer"
+          className="hidden md:flex items-center gap-2 absolute bottom-3 rounded-full border border-green-800/30 bg-white/80 px-5 py-3 text-sm font-semibold text-green-900 shadow-md transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-800"
+        >
+          Mais opções e contato <span aria-hidden="true">↓</span>
+        </a>
         </form>
       </div>
     );
-  }
+}

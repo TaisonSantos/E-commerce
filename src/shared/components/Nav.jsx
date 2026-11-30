@@ -1,16 +1,36 @@
 import { useContext, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import { AppContext } from "../../app/providers/AppContext";
+import { logout as apiLogout } from "../../features/autenticacao/services/auth";
 
 export function Nav() {
   const [aberto, setAberto] = useState(false);
+  const [saindo, setSaindo] = useState(false);
+  const navigate = useNavigate();
 
-  const { carrinho, user, profile, logout } = useContext(AppContext);
+  const { carrinho, user } = useContext(AppContext);
 
   const quantidadeTotal = carrinho.reduce((acc, item) => {
     return acc + item.quantidade;
   }, 0);
+
+  async function handleLogout() {
+    if (saindo) return;
+
+    setSaindo(true);
+    try {
+      await apiLogout();
+      setAberto(false);
+      toast.success("Você saiu da sua conta.");
+      navigate("/");
+    } catch (error) {
+      toast.error(error.message || "Não foi possível sair da conta.");
+    } finally {
+      setSaindo(false);
+    }
+  }
 
   return (
     <nav className="relative">
@@ -21,12 +41,15 @@ export function Nav() {
       <div className="hidden md:flex gap-5 items-center">
         {user ? (
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-gray-700">
-              Olá, {profile?.nome || user.email?.split("@")[0]}
-            </span>
+            <div className="flex max-w-64 items-center gap-1 text-sm font-semibold text-gray-700" title={user.email}>
+              <span className="material-symbols-outlined" aria-hidden="true">mail</span>
+              <span className="truncate">{user.email}</span>
+            </div>
             <button
-              onClick={logout}
-              className="text-red-600 hover:text-red-800 transition cursor-pointer flex items-center"
+              type="button"
+              onClick={handleLogout}
+              disabled={saindo}
+              className="text-red-600 hover:text-red-800 transition cursor-pointer flex items-center disabled:opacity-60"
               title="Sair"
             >
               <span className="material-symbols-outlined">logout</span>
@@ -86,7 +109,10 @@ export function Nav() {
         >
           {user && (
             <span className="text-xs font-semibold text-gray-500 border-b pb-2">
-              Olá, {profile?.nome || user.email?.split("@")[0]}
+              <span className="flex items-center gap-1 truncate" title={user.email}>
+                <span className="material-symbols-outlined" aria-hidden="true">mail</span>
+                {user.email}
+              </span>
             </span>
           )}
 
@@ -97,10 +123,10 @@ export function Nav() {
           {user ? (
             <button
               onClick={() => {
-                logout();
-                setAberto(false);
+                handleLogout();
               }}
-              className="text-red-600 hover:text-red-800 transition cursor-pointer flex items-center gap-1"
+              disabled={saindo}
+              className="text-red-600 hover:text-red-800 transition cursor-pointer flex items-center gap-1 disabled:opacity-60"
             >
               <span className="material-symbols-outlined">logout</span>
               <span className="text-sm">Sair</span>

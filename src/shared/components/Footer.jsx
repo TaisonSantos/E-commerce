@@ -17,12 +17,12 @@ const redesSociais = [
   },
   {
     nome: "LinkedIn",
-    url: "https://www.linkedin.com",
+    url: "https://www.linkedin.com/in/tailson-moraes-355b49451/",
     Icone: FaLinkedin,
   },
   {
     nome: "Instagram",
-    url: "https://www.instagram.com",
+    url: "https://www.instagram.com/tailson.dev?cnvx=MTY0ejhmeXd2dTJ0Ng==",
     Icone: FaInstagram,
   },
 ];
@@ -31,13 +31,14 @@ const navegacao = [
   { nome: "Início", caminho: "/" },
   { nome: "Carrinho", caminho: "/carrinho" },
   { nome: "Login", caminho: "/login" },
+  { nome: "Cadastro", caminho: "/cadastro" },
 ];
 
 export function Footer() {
   const ano = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--color-muted)] border-t border-gray-200">
+    <footer id="footer" className="scroll-mt-4 bg-[var(--color-muted)] border-t-4 border-green-700/70 shadow-[0_-12px_32px_rgba(18,18,43,0.12)]">
       <div className="max-w-7xl mx-auto px-6 py-14">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
