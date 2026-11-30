@@ -3,7 +3,7 @@ import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-muted)] border-t">
+    <footer id="footer" className="scroll-mt-4 bg-[var(--color-muted)] border-t-4 border-green-700/70 shadow-[0_-12px_32px_rgba(18,18,43,0.12)]">
       <div
         className="
           max-w-7xl
@@ -55,24 +55,29 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="font-semibold mb-3">Navegacao</h3>
+          <h3 className="font-semibold mb-3">Navegação</h3>
 
           <ul className="flex flex-col gap-2">
             <li>
-              <Link to="/" className="hover:text-green-700">
+              <Link to="/" className="hover:text-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 rounded-sm">
                 Home
               </Link>
             </li>
 
             <li>
-              <Link to="/carrinho" className="hover:text-green-700">
+              <Link to="/carrinho" className="hover:text-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 rounded-sm">
                 Carrinho
               </Link>
             </li>
 
             <li>
-              <Link to="/login" className="hover:text-green-700">
+              <Link to="/login" className="hover:text-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 rounded-sm">
                 Login
+              </Link>
+            </li>
+            <li>
+              <Link to="/cadastro" className="hover:text-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 rounded-sm">
+                Criar conta
               </Link>
             </li>
           </ul>

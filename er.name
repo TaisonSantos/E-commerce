@@ -1,0 +1,161 @@
+[33mcommit 36f0f6860cd0fb59cbf6fb8410a4caf2d0180e8b[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m)[m
+Author: Taison Santos <tailsonmoraesdev@gmail.com>
+Date:   Fri Nov 27 10:28:11 2026 -0300
+
+    first commit
+
+[33mcommit 23ec84eb86b067848b318c8b3e701b49db2c28f6[m[33m ([m[1;31morigin/master[m[33m)[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 22 13:52:03 2026 -0300
+
+    adicioando supbase auth login
+
+[33mcommit 40d6509ba0ced8840eb389752325c25d618eb59c[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Thu Jun 18 17:31:38 2026 -0300
+
+    adicionando selecão de fretes
+
+[33mcommit 0d0bba22ec55886dbf96f6cb54bc4075dab39336[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed Jun 17 17:28:21 2026 -0300
+
+    adicionando Toast carrinho
+
+[33mcommit bace78c3255ad24736406b280700a47e61832c84[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 15 16:23:45 2026 -0300
+
+    localstorage Carrinho / Filtro selecao
+
+[33mcommit 8e8dd1f826f9fc456ca66d058a37ff58f2f8208f[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 15 15:00:09 2026 -0300
+
+    organizando projeto por features
+
+[33mcommit bea86459fb876c57ee3dbadeaa17376d0e4a71f1[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 15 14:08:41 2026 -0300
+
+    fetch cep function
+
+[33mcommit 0171e3a45e295982802540536b825fb63b143626[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed Jun 10 11:32:37 2026 -0300
+
+    scroll to top
+
+[33mcommit 40f47e91f4639fa996c6d4ae066fdfba38c8ccf3[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 8 17:26:36 2026 -0300
+
+    adicionando CADASTRO USUARIOS
+
+[33mcommit 9c42ca42c3d2f83dc313de01aa21a50923250b26[m
+Author: TailsonMoraes <tailsondeveloper1@gmail.com>
+Date:   Sun Jun 7 00:13:37 2026 -0300
+
+    atualizando projeto
+
+[33mcommit 5b56897bc0424c65b02f97fda3efc4eb352e0b5c[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Fri Jun 5 17:20:00 2026 -0300
+
+    atualizando
+
+[33mcommit dfe83a07de8e528c8b4bc306040d6ee7e89d3910[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Fri Jun 5 16:36:24 2026 -0300
+
+    removendo componente de carrosel
+
+[33mcommit c53731e2b38be66d40dcacc6de7125ec0b89edfa[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Fri Jun 5 16:33:50 2026 -0300
+
+    atualizando projeto
+
+[33mcommit 820fdb180466e6d255b584a61a04f19ad5c2e037[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Fri Jun 5 14:55:22 2026 -0300
+
+    Resolvendo o Prop drilling
+
+[33mcommit 9977764e055dc8e7b2b9d1bee71c0f9947567e58[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Fri Jun 5 14:31:36 2026 -0300
+
+    atualizando rotas
+
+[33mcommit b149e7e434b8cc5ec76a70dec19d3a47f620b44d[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed Jun 3 17:44:11 2026 -0300
+
+    fixando o header
+
+[33mcommit 5ea5c66cc2df0af9ac95d641f1134db2fb0c85af[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed Jun 3 17:36:13 2026 -0300
+
+    adicionando rotas
+
+[33mcommit 1ebb17502149ef2737b6c5c6fa77dc6fa6911c84[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 1 17:25:45 2026 -0300
+
+    componente Login-register
+
+[33mcommit 99965e8384b04763757986a09b936b3a3d46d223[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon Jun 1 11:06:15 2026 -0300
+
+    button shop add
+
+[33mcommit 72a2e50f946b4a1c551532d1fe89107fb7dc6af8[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed May 27 16:57:36 2026 -0300
+
+    adicionando funcionalidades no carrinho
+
+[33mcommit 79faf6d095842c6e09a8ba2be26c628c27985639[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Tue May 26 17:12:42 2026 -0300
+
+    adicionando paginacao e carrinho
+
+[33mcommit 45624c6d95cd58215df526650c22b2ea03c6649d[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon May 25 17:05:29 2026 -0300
+
+    coponentes do conteudo principal
+
+[33mcommit 0db9c093a32fd07ff128f37e7ca01b7f33777897[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Mon May 25 11:05:40 2026 -0300
+
+    finalizando header mobile
+
+[33mcommit 7c57ae71aea0e314f97273177dd0720716b39204[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Thu May 21 17:37:56 2026 -0300
+
+    adicionando os icons do nav
+
+[33mcommit 627abfbaf42860494b93b5a26dd3fbe60b22920d[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed May 20 17:32:22 2026 -0300
+
+    atualizando css header
+
+[33mcommit 60a91cad99593dfa62969b497ad60671d68f60f9[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed May 20 17:22:40 2026 -0300
+
+    componetizando o Header
+
+[33mcommit 3e99a302e565594cad94a13ac2be33571ff4890a[m
+Author: Tailson Moraes <tailsonfrontend@gmail.com>
+Date:   Wed May 20 16:43:14 2026 -0300
+
+    iniciando projeto Ecommerce

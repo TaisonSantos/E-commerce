@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { supabase } from "../../services/supabase";
 
 import { fetchApi } from "../../features/produtos/services/fetchApiProdutos";
 import { Loading } from "../../shared/components/Loading";
@@ -9,14 +10,9 @@ export function AppProvider({ children }) {
   const [frete, setFrete] = useState(0);
   const [produtos, setProduto] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const [carrinho, setCarrinho] = useState(() => {
-    const produtosSalvos = localStorage.getItem("produtosSalvos");
-
-    return produtosSalvos
-      ? JSON.parse(produtosSalvos)
-      : [];
-  });
+  const [usuario, setUsuario] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [carrinho, setCarrinho] = useState([]);
 
   const [pesquisa, setPesquisa] = useState("");
   const [categoriaSelecionada, setCategoriaSelecionada] = useState("");
@@ -80,11 +76,35 @@ export function AppProvider({ children }) {
   }
 
   useEffect(() => {
-    localStorage.setItem(
-      "produtosSalvos",
-      JSON.stringify(carrinho)
-    );
-  }, [carrinho]);
+    if (!authReady) return;
+
+    const chaveCarrinho = `produtosSalvos:${usuario?.id ?? "visitante"}`;
+    localStorage.setItem(chaveCarrinho, JSON.stringify(carrinho));
+  }, [authReady, carrinho, usuario]);
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+      const usuarioAtual = session?.user ?? null;
+      const chaveCarrinho = `produtosSalvos:${usuarioAtual?.id ?? "visitante"}`;
+
+      let carrinhoSalvo = [];
+      try {
+        const valorSalvo = localStorage.getItem(chaveCarrinho);
+        const dadosSalvos = valorSalvo ? JSON.parse(valorSalvo) : [];
+        carrinhoSalvo = Array.isArray(dadosSalvos) ? dadosSalvos : [];
+      } catch {
+        carrinhoSalvo = [];
+      }
+
+      setUsuario(usuarioAtual);
+      setCarrinho(carrinhoSalvo);
+      setAuthReady(true);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     async function carregarProdutos() {
@@ -101,7 +121,7 @@ export function AppProvider({ children }) {
     carregarProdutos();
   }, []);
 
-  if (loading) {
+  if (loading || !authReady) {
     return <Loading />;
   }
 
@@ -110,6 +130,7 @@ export function AppProvider({ children }) {
       value={{
         produtos: listaFiltrada,
         carrinho,
+        usuario,
         pesquisa,
         categorias,
         categoriaSelecionada,

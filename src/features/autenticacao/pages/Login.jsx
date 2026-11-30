@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import { Banner } from "../../../shared/components/Banner";
 import { login } from "../services/auth";
 
 export function Login() {
+  const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
   const [form, setForm] = useState({
     email: "",
     senha: "",
@@ -14,12 +16,15 @@ export function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
 
+    if (isLoading) return;
+
     try {
       if (!form.email || !form.senha) {
         toast.warn("Preencha email e senha.");
         return;
       }
 
+      setIsLoading(true);
       await login(form.email, form.senha);
 
       setForm({
@@ -28,8 +33,11 @@ export function Login() {
       });
 
       toast.success("Login realizado!");
+      navigate("/");
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -50,6 +58,7 @@ export function Login() {
           gap-5
           px-6
           bg-[var(--color-light)]
+          relative
         "
       >
         <h1 className="text-3xl font-bold mb-5">Login</h1>
@@ -108,6 +117,7 @@ export function Login() {
 
         <button
           type="submit"
+          disabled={isLoading}
           className="
             w-full
             max-w-sm
@@ -117,9 +127,19 @@ export function Login() {
             rounded-lg
             hover:bg-green-800
             transition
+            disabled:cursor-wait
+            disabled:opacity-75
           "
         >
-          Entrar
+          {isLoading ? (
+            <span className="flex items-center justify-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+              />
+              Entrando...
+            </span>
+          ) : "Entrar"}
         </button>
 
         <span className="text-gray-700">ou</span>
@@ -142,6 +162,13 @@ export function Login() {
         >
           Cadastrar
         </Link>
+
+        <a
+          href="#footer"
+          className="hidden md:flex items-center gap-2 absolute bottom-5 rounded-full border border-green-800/30 bg-white/80 px-5 py-3 font-semibold text-green-900 shadow-md transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-800"
+        >
+          Mais opções e contato <span aria-hidden="true">↓</span>
+        </a>
       </form>
     </div>
   );

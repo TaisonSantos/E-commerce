@@ -34,7 +34,7 @@ export function Cadastro() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:min-h-[92svh] md:flex-row">
       <Banner />
 
       <form
@@ -43,6 +43,7 @@ export function Cadastro() {
           w-full
           md:w-1/2
           min-h-screen
+          md:min-h-[92svh]
           flex
           flex-col
           justify-center
@@ -50,6 +51,7 @@ export function Cadastro() {
           gap-5
           px-6
           bg-[var(--color-light)]
+          relative
         "
       >
         <h1 className="text-3xl font-bold mb-5">Cadastro</h1>
@@ -142,6 +144,13 @@ export function Cadastro() {
         >
           Fazer Login
         </Link>
+
+        <a
+          href="#footer"
+          className="hidden md:flex items-center gap-2 absolute bottom-3 text-sm text-gray-700/80 hover:text-green-800 transition-colors"
+        >
+          Mais opções e contato <span aria-hidden="true">↓</span>
+        </a>
       </form>
     </div>
   );
