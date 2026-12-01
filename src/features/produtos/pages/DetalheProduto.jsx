@@ -70,13 +70,13 @@ export function DetalheProduto() {
               src={produto.image}
               alt={produto.title}
               className="
-                max-h-56
+                max-h-44
                 w-full
                 object-contain
                 transition
                 duration-300
-                sm:max-h-80
-                lg:max-h-96
+                sm:max-h-64
+                lg:max-h-80
               "
             />
           </div>
