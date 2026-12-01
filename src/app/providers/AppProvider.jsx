@@ -87,6 +87,28 @@ export function AppProvider({ children }) {
     }
   }
 
+  function alterarQuantidadeCarrinho(id, variacao) {
+    const itemAtual = carrinho.find((item) => item.id === id);
+    if (!itemAtual) return;
+
+    const quantidade = itemAtual.quantidade + variacao;
+    if (quantidade < 1) {
+      removerCarrinho(id);
+      return;
+    }
+
+    const itemAtualizado = { ...itemAtual, quantidade };
+    setCarrinho((itensAtuais) =>
+      itensAtuais.map((item) => item.id === id ? itemAtualizado : item),
+    );
+
+    if (user) {
+      salvarItemCarrinho(user.id, itemAtualizado).catch((error) => {
+        toast.error(`Não foi possível sincronizar a quantidade: ${error.message}`);
+      });
+    }
+  }
+
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
@@ -225,6 +247,7 @@ export function AppProvider({ children }) {
         setCategoriaSelecionada,
         adicionarCarrinho,
         removerCarrinho,
+        alterarQuantidadeCarrinho,
         frete,
         setFrete,
         user,

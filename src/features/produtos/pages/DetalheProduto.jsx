@@ -28,7 +28,7 @@ export function DetalheProduto() {
     <div className="min-h-screen bg-gray-100">
       <Header />
 
-      <div className="mx-auto w-full max-w-5xl px-3 py-4 sm:px-5 sm:py-6">
+      <div className="mx-auto w-full max-w-4xl px-3 py-4 sm:px-5 sm:py-6">
         <button
           onClick={() => navigate("/")}
           className="
@@ -58,29 +58,30 @@ export function DetalheProduto() {
             overflow-hidden
             grid
             md:grid-cols-2
-            gap-5
+            gap-4
             p-4
-            sm:gap-8
+            sm:gap-6
             sm:p-6
-            lg:gap-10
+            lg:gap-8
           "
         >
-          <div className="flex items-center justify-center">
+          <div className="flex min-h-56 items-center justify-center rounded-xl bg-gray-50 p-4 sm:min-h-80 sm:p-6">
             <img
               src={produto.image}
               alt={produto.title}
               className="
-                max-h-[300px]
+                max-h-56
                 w-full
                 object-contain
                 transition
                 duration-300
-                sm:max-h-[450px]
+                sm:max-h-80
+                lg:max-h-96
               "
             />
           </div>
 
-          <div className="flex min-w-0 flex-col justify-center gap-4 sm:gap-5">
+          <div className="flex min-w-0 flex-col justify-center gap-3 sm:gap-4">
             <span
               className="
                 w-fit
@@ -89,20 +90,20 @@ export function DetalheProduto() {
                 px-3
                 py-1
                 rounded-full
-                text-sm
+                text-xs sm:text-sm
               "
             >
               {produto.category}
             </span>
 
-            <h1 className="break-words text-2xl font-bold sm:text-3xl lg:text-4xl">{produto.title}</h1>
+            <h1 className="break-words text-xl font-bold leading-snug sm:text-2xl lg:text-3xl">{produto.title}</h1>
 
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
               {produto.description}
             </p>
 
-            <div className="border-y py-5">
-              <p className="break-words text-3xl font-bold text-green-600 sm:text-4xl lg:text-5xl">
+            <div className="border-y py-3 sm:py-4">
+              <p className="break-words text-2xl font-bold text-green-600 sm:text-3xl lg:text-4xl">
                 R$ {produto.price}
               </p>
             </div>
@@ -112,11 +113,11 @@ export function DetalheProduto() {
               className="
                 bg-green-700
                 text-white
-                py-4
+                py-3
                 rounded-xl
                 font-semibold
-                text-lg
-                sm:text-xl
+                text-base
+                sm:text-lg
                 hover:bg-green-800
                 transition
                 cursor-pointer

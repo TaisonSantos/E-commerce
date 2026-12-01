@@ -5,7 +5,7 @@ import { Header } from "../../../shared/components/Header";
 import { BuscarCep } from "../../frete/components/BuscarCep";
 
 export function Carrinho() {
-  const { carrinho, removerCarrinho, frete } =
+  const { carrinho, removerCarrinho, alterarQuantidadeCarrinho, frete } =
     useContext(AppContext);
 
   const subtotal = carrinho.reduce(
@@ -57,10 +57,35 @@ export function Carrinho() {
                           R$ {item.price.toFixed(2)}
                         </p>
 
-                        <p className="text-xs text-gray-500 sm:text-sm">
-                          Quantidade:{" "}
-                          {item.quantidade}
-                        </p>
+                        <div className="mt-2 flex items-center gap-3">
+                          <span className="text-xs text-gray-500 sm:text-sm">
+                            Quantidade
+                          </span>
+                          <div className="inline-flex items-center rounded-lg border border-gray-300">
+                            <button
+                              type="button"
+                              onClick={() => alterarQuantidadeCarrinho(item.id, -1)}
+                              aria-label={`Diminuir quantidade de ${item.title}`}
+                              className="grid h-9 w-9 place-items-center rounded-l-lg text-lg font-semibold text-gray-700 transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-600"
+                            >
+                              −
+                            </button>
+                            <span
+                              aria-live="polite"
+                              className="min-w-8 text-center text-sm font-medium"
+                            >
+                              {item.quantidade}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => alterarQuantidadeCarrinho(item.id, 1)}
+                              aria-label={`Aumentar quantidade de ${item.title}`}
+                              className="grid h-9 w-9 place-items-center rounded-r-lg text-lg font-semibold text-gray-700 transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-600"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
 
                         <p className="text-sm font-semibold sm:text-base">
                           Subtotal: R${" "}
