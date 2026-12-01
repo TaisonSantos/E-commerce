@@ -16,24 +16,24 @@ export function BuscarCep() {
   }
 
   return (
-    <div className=" flex items-center justify-center p-1">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-2">
-        <h1 className="text-2xl font-bold text-center mb-1">
+    <div className="flex w-full items-center justify-center p-1">
+      <div className="w-full max-w-md rounded-2xl bg-white p-3 shadow-lg sm:p-4">
+        <h1 className="mb-2 text-xl font-bold text-center sm:text-2xl">
           Calcular Frete
         </h1>
 
-        <div className="flex gap-1 text-black">
+        <div className="flex min-w-0 gap-2 text-black">
           <input
             value={cep}
             onChange={(e) => setCep(e.target.value)}
             type="text"
             placeholder="Digite o CEP"
-            className="flex-1 border border-gray-300 rounded-lg px-4 py-3 !text-black placeholder:!text-gray-500"
+            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-3 !text-black placeholder:!text-gray-500 sm:px-4"
           />
 
           <button
             onClick={handleBuscarCep}
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg font-semibold hover:bg-blue-700 transition cursor-pointer"
+            className="shrink-0 rounded-lg bg-blue-600 px-3 py-3 font-semibold text-white transition hover:bg-blue-700 sm:px-5"
           >
             Buscar
           </button>

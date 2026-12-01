@@ -8,18 +8,17 @@ export function Header() {
       className="
         sticky
         top-0
-        w-full
-        flex
-        justify-between
-        items-center
-        p-2
-        bg-[var(--color-muted)]
         z-50
+        w-full
+        bg-[var(--color-muted)]
+        shadow-sm
       "
     >
-      <Logo />
-      <Filtro />
-      <Nav />
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 py-2 sm:flex-nowrap">
+        <Logo />
+        <Filtro className="order-last w-full min-w-0 sm:order-none sm:w-56 md:w-72" />
+        <Nav />
+      </div>
     </header>
   );
 }

@@ -38,7 +38,7 @@ export function Cadastro() {
     }
 
     return (
-      <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="flex min-h-dvh flex-col md:min-h-screen md:flex-row">
         <Banner />
 
         <form
@@ -46,18 +46,21 @@ export function Cadastro() {
           className="
             w-full
             md:w-1/2
-            min-h-screen
+          min-h-dvh
           relative
             flex
             flex-col
             justify-center
             items-center
             gap-5
-            px-6
+          px-4
+          py-10
+          sm:px-6
+          md:min-h-screen
             bg-[var(--color-light)]
           "
         >
-          <h1 className="text-3xl font-bold mb-5">Cadastro</h1>
+          <h1 className="mb-5 text-3xl font-bold">Cadastro</h1>
 
           <div className="flex flex-col w-full max-w-sm">
             <label htmlFor="nome" className="mb-1">
@@ -176,7 +179,7 @@ export function Cadastro() {
 
         <a
           href="#footer"
-          className="hidden md:flex items-center gap-2 absolute bottom-3 rounded-full border border-green-800/30 bg-white/80 px-5 py-3 text-sm font-semibold text-green-900 shadow-md transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-800"
+          className="mt-1 inline-flex items-center gap-2 rounded-full border border-green-800/30 bg-white/80 px-4 py-2 text-sm font-semibold text-green-900 shadow-md transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-800 md:absolute md:bottom-3 md:mt-0 md:px-5 md:py-3"
         >
           Mais opções e contato <span aria-hidden="true">↓</span>
         </a>

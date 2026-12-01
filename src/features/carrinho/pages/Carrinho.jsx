@@ -9,9 +9,8 @@ export function Carrinho() {
     useContext(AppContext);
 
   const subtotal = carrinho.reduce(
-    (acc, item) =>
-      acc + item.price * item.quantidade,
-    0
+    (acc, item) => acc + item.price * item.quantidade,
+    0,
   );
 
   const total = subtotal + frete;
@@ -20,8 +19,8 @@ export function Carrinho() {
     <div className="min-h-screen bg-gray-100">
       <Header />
 
-      <div className="max-w-7xl mx-auto p-4">
-        <h1 className="text-3xl font-bold mb-6">
+      <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:p-6">
+        <h1 className="mb-5 text-2xl font-bold sm:mb-6 sm:text-3xl">
           Meu Carrinho
         </h1>
 
@@ -30,8 +29,8 @@ export function Carrinho() {
           <div className="lg:col-span-2">
             <div className="flex flex-col gap-4">
               {carrinho.length === 0 ? (
-                <div className="bg-white rounded-xl shadow p-6 text-center">
-                  <p className="text-gray-500 text-lg">
+                <div className="rounded-xl bg-white p-5 text-center shadow sm:p-6">
+                  <p className="text-base text-gray-500 sm:text-lg">
                     Seu carrinho está vazio.
                   </p>
                 </div>
@@ -39,64 +38,45 @@ export function Carrinho() {
                 carrinho.map((item) => (
                   <div
                     key={item.id}
-                    className="
-                      bg-white
-                      p-4
-                      rounded-xl
-                      shadow
-                      flex
-                      justify-between
-                      items-center
-                    "
+                    className="grid min-w-0 grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 rounded-xl bg-white p-3 shadow sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:gap-4 sm:p-4"
                   >
-                    <div className="flex gap-4 items-center">
+                    <div className="flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="
-                          w-24
-                          h-24
-                          object-contain
-                        "
+                        className="h-full w-full object-contain"
                       />
+                    </div>
 
-                      <div>
-                        <h2 className="font-bold">
+                    <div className="min-w-0">
+                        <h2 className="break-words text-sm font-bold sm:text-base">
                           {item.title}
                         </h2>
 
-                        <p className="text-green-600 font-bold">
+                        <p className="mt-1 text-sm font-bold text-green-600 sm:text-base">
                           R$ {item.price.toFixed(2)}
                         </p>
 
-                        <p className="text-gray-500">
+                        <p className="text-xs text-gray-500 sm:text-sm">
                           Quantidade:{" "}
                           {item.quantidade}
                         </p>
 
-                        <p className="font-semibold">
+                        <p className="text-sm font-semibold sm:text-base">
                           Subtotal: R${" "}
                           {(
                             item.price *
                             item.quantidade
                           ).toFixed(2)}
                         </p>
-                      </div>
                     </div>
 
                     <button
+                      type="button"
                       onClick={() =>
                         removerCarrinho(item.id)
                       }
-                      className="
-                        bg-red-600
-                        text-white
-                        px-4
-                        py-2
-                        rounded-lg
-                        hover:bg-red-700
-                        transition
-                      "
+                      className="col-span-2 min-h-10 justify-self-end rounded-lg bg-red-600 px-4 py-2 text-sm text-white transition hover:bg-red-700 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:text-base"
                     >
                       Remover
                     </button>
@@ -112,17 +92,8 @@ export function Carrinho() {
 
           {/* Resumo */}
           <div>
-            <div
-              className="
-                bg-white
-                rounded-xl
-                shadow-lg
-                p-6
-                sticky
-                top-4
-              "
-            >
-              <h2 className="text-2xl font-bold mb-4">
+            <div className="rounded-xl bg-white p-4 shadow-lg sm:p-6 lg:sticky lg:top-20">
+              <h2 className="mb-4 text-xl font-bold sm:text-2xl">
                 Resumo do Pedido
               </h2>
 
@@ -148,10 +119,10 @@ export function Carrinho() {
 
               <hr className="my-4" />
 
-              <div className="flex justify-between text-2xl font-bold">
+              <div className="flex items-baseline justify-between gap-3 text-lg font-bold sm:text-2xl">
                 <span>Total</span>
 
-                <span className="text-green-600">
+                <span className="text-right text-green-600">
                   R$ {total.toFixed(2)}
                 </span>
               </div>

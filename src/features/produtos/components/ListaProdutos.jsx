@@ -11,11 +11,13 @@ export function ListaProdutos() {
       className="
         grid
         grid-cols-1
-        sm:grid-cols-2
-        md:grid-cols-3
+        min-[390px]:grid-cols-2
+        sm:grid-cols-3
         lg:grid-cols-4
-        gap-5
-        p-5
+        gap-3
+        p-3
+        sm:gap-5
+        sm:p-5
       "
     >
       {produtos.map((produto) => (

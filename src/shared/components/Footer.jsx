@@ -39,9 +39,9 @@ export function Footer() {
 
   return (
     <footer id="footer" className="scroll-mt-4 bg-[var(--color-muted)] border-t-4 border-green-700/70 shadow-[0_-12px_32px_rgba(18,18,43,0.12)]">
-      <div className="max-w-7xl mx-auto px-6 py-14">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+        <div className="grid min-w-0 grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3 lg:gap-12">
 
           {/* Identidade */}
           <div>
@@ -122,7 +122,7 @@ export function Footer() {
 
               <a
                 href="mailto:contato@tailson.dev"
-                className="flex items-center gap-3 text-sm text-gray-600 hover:text-green-600 transition"
+                className="flex min-w-0 items-center gap-3 break-all text-sm text-gray-600 transition hover:text-green-600 sm:break-normal"
               >
                 <FaEnvelope className="text-green-600" size={17} />
                 contato@tailson.dev
@@ -132,7 +132,7 @@ export function Footer() {
                 href="https://wa.me/5571987872932"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm text-gray-600 hover:text-green-600 transition"
+                className="flex items-center gap-3 text-sm text-gray-600 transition hover:text-green-600"
               >
                 <FaWhatsapp className="text-green-600" size={19} />
                 (71) 98787-2932
