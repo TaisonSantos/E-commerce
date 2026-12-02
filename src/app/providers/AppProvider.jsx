@@ -25,9 +25,54 @@ function lerCarrinhoLocal(usuarioId) {
   }
 }
 
+function selecionarPromocoes(listaProdutos) {
+  const quantidadeOfertas = Math.min(3, listaProdutos.length);
+  let produtosSelecionados = [];
+
+  try {
+    const idsSalvos = JSON.parse(sessionStorage.getItem("produtosEmOferta") || "[]");
+    if (Array.isArray(idsSalvos) && idsSalvos.length === quantidadeOfertas) {
+      produtosSelecionados = idsSalvos
+        .map((id) => listaProdutos.find((produto) => produto.id === id))
+        .filter(Boolean);
+    }
+  } catch {
+    produtosSelecionados = [];
+  }
+
+  if (produtosSelecionados.length !== quantidadeOfertas) {
+    const embaralhados = [...listaProdutos];
+    for (let i = embaralhados.length - 1; i > 0; i -= 1) {
+      const indiceAleatorio = Math.floor(Math.random() * (i + 1));
+      [embaralhados[i], embaralhados[indiceAleatorio]] = [
+        embaralhados[indiceAleatorio],
+        embaralhados[i],
+      ];
+    }
+    produtosSelecionados = embaralhados.slice(0, quantidadeOfertas);
+
+    try {
+      sessionStorage.setItem(
+        "produtosEmOferta",
+        JSON.stringify(produtosSelecionados.map((produto) => produto.id)),
+      );
+    } catch {
+      // As ofertas continuam disponíveis mesmo quando o navegador bloqueia o armazenamento.
+    }
+  }
+
+  return produtosSelecionados.map((produto) => ({
+    ...produto,
+    precoOriginal: Number(produto.price),
+    price: Number((Number(produto.price) * 0.8).toFixed(2)),
+    desconto: 20,
+  }));
+}
+
 export function AppProvider({ children }) {
   const [frete, setFrete] = useState(0);
   const [produtos, setProduto] = useState([]);
+  const [promocoes, setPromocoes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState(null);
@@ -56,14 +101,18 @@ export function AppProvider({ children }) {
   });
 
   function adicionarCarrinho(produto) {
+    const promocao = promocoes.find((item) => item.id === produto.id);
+    const produtoParaAdicionar = promocao
+      ? { ...produto, price: promocao.price, precoOriginal: promocao.precoOriginal }
+      : produto;
     const itemAtual = carrinho.find((item) => item.id === produto.id);
     const novoCarrinho = itemAtual
       ? carrinho.map((item) =>
           item.id === produto.id
-            ? { ...item, quantidade: item.quantidade + 1 }
+            ? { ...produtoParaAdicionar, quantidade: item.quantidade + 1 }
             : item,
         )
-      : [...carrinho, { ...produto, quantidade: 1 }];
+      : [...carrinho, { ...produtoParaAdicionar, quantidade: 1 }];
     const itemSalvo = novoCarrinho.find((item) => item.id === produto.id);
 
     setCarrinho(novoCarrinho);
@@ -213,7 +262,9 @@ export function AppProvider({ children }) {
     async function carregarProdutos() {
       try {
         const { dados } = await fetchApi();
-        setProduto(dados ?? []);
+        const produtosCarregados = dados ?? [];
+        setProduto(produtosCarregados);
+        setPromocoes(selecionarPromocoes(produtosCarregados));
       } catch (error) {
         console.error(error);
       } finally {
@@ -239,6 +290,8 @@ export function AppProvider({ children }) {
     <AppContext.Provider
       value={{
         produtos: listaFiltrada,
+        todosProdutos: produtos,
+        promocoes,
         carrinho,
         pesquisa,
         categorias,

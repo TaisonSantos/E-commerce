@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { AppContext } from "../../../app/providers/AppContext";
 
 export function Card({ produto }) {
-  const { adicionarCarrinho } = useContext(AppContext);
+  const { adicionarCarrinho, promocoes } = useContext(AppContext);
  
   const {
     title: nome,
@@ -15,6 +15,7 @@ export function Card({ produto }) {
     category: categoria,
     image: img,
   } = produto;
+  const promocao = promocoes.find((item) => item.id === produto.id);
 
   return (
     <div
@@ -45,7 +46,17 @@ export function Card({ produto }) {
 
           <p className="line-clamp-3 text-xs text-gray-700 sm:text-sm">{descricao}</p>
 
-          <p className="break-words text-xl font-bold text-green-600 sm:text-2xl">R$ {preco}</p>
+          {promocao ? (
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">20% OFF</span>
+              <p className="break-words text-xl font-bold text-green-600 sm:text-2xl">
+                R$ {promocao.price.toFixed(2)}
+              </p>
+              <p className="text-sm text-gray-500 line-through">R$ {preco}</p>
+            </div>
+          ) : (
+            <p className="break-words text-xl font-bold text-green-600 sm:text-2xl">R$ {preco}</p>
+          )}
         </div>
       </Link>
 

@@ -8,9 +8,10 @@ export function DetalheProduto() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const { produtos, adicionarCarrinho } = useContext(AppContext);
+  const { todosProdutos, promocoes, adicionarCarrinho } = useContext(AppContext);
 
-  const produto = produtos.find((item) => item.id === Number(id));
+  const produto = todosProdutos.find((item) => item.id === Number(id));
+  const promocao = promocoes.find((item) => item.id === produto?.id);
 
   if (!produto) {
     return (
@@ -103,9 +104,23 @@ export function DetalheProduto() {
             </p>
 
             <div className="border-y py-3 sm:py-4">
-              <p className="break-words text-2xl font-bold text-green-600 sm:text-3xl lg:text-4xl">
-                R$ {produto.price}
-              </p>
+              {promocao ? (
+                <div>
+                  <span className="mb-2 inline-flex rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">
+                    20% OFF
+                  </span>
+                  <p className="break-words text-2xl font-bold text-green-600 sm:text-3xl lg:text-4xl">
+                    R$ {promocao.price.toFixed(2)}
+                  </p>
+                  <p className="text-base text-gray-500 line-through">
+                    De R$ {promocao.precoOriginal.toFixed(2)}
+                  </p>
+                </div>
+              ) : (
+                <p className="break-words text-2xl font-bold text-green-600 sm:text-3xl lg:text-4xl">
+                  R$ {produto.price}
+                </p>
+              )}
             </div>
 
             <button
