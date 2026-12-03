@@ -39,7 +39,7 @@ export function GaleriaProdutos() {
   }
 
   return (
-    <section aria-labelledby="galeria-produtos-titulo" className="bg-gradient-to-br from-green-50 via-white to-emerald-50 py-7 sm:py-9">
+    <section aria-labelledby="galeria-produtos-titulo" className="bg-gradient-to-br from-green-50 via-white to-emerald-50 py-5 sm:py-9">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-5 flex items-end justify-between gap-4 sm:mb-6">
           <div>
@@ -77,11 +77,11 @@ export function GaleriaProdutos() {
             aria-roledescription="slide"
             aria-label={`${indiceAtual + 1} de ${promocoes.length}: ${produto.title}`}
             aria-live={pausado ? "polite" : "off"}
-            className="grid min-h-[34rem] grid-cols-1 md:min-h-72 md:grid-cols-2"
+            className="grid min-h-[25rem] grid-cols-1 md:min-h-72 md:grid-cols-2"
           >
             <Link
               to={`/produto/${produto.id}`}
-              className="relative flex h-56 items-center justify-center bg-emerald-50/60 p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-green-700 sm:h-64 md:h-72"
+              className="relative flex h-36 items-center justify-center bg-emerald-50/60 p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-green-700 sm:h-44 sm:p-5 md:h-72 md:p-6"
               aria-label={`Ver oferta de ${produto.title}`}
             >
               <span className="absolute left-4 top-4 rounded-full bg-red-600 px-3 py-1.5 text-sm font-bold text-white shadow">
@@ -90,31 +90,31 @@ export function GaleriaProdutos() {
               <img
                 src={produto.image}
                 alt={produto.title}
-                className="h-44 w-44 object-contain sm:h-52 sm:w-52 md:h-60 md:w-60"
+                className="h-28 w-28 object-contain sm:h-36 sm:w-36 md:h-60 md:w-60"
               />
             </Link>
 
-            <div className="flex min-h-80 flex-col justify-center p-5 sm:p-8 md:min-h-72 md:p-10">
-              <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-green-700">
+            <div className="flex flex-col justify-center p-4 sm:p-6 md:min-h-72 md:p-10">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-green-700 sm:mb-2 sm:text-sm">
                 Oferta {indiceAtual + 1} de {promocoes.length}
               </p>
-              <h3 className="line-clamp-2 min-h-14 text-xl font-bold text-gray-900 sm:min-h-16 sm:text-2xl">
+              <h3 className="line-clamp-2 min-h-12 text-lg font-bold text-gray-900 sm:min-h-16 sm:text-2xl">
                 {produto.title}
               </h3>
-              <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-sm leading-relaxed text-gray-600 sm:min-h-20 sm:text-base">
+              <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-gray-600 sm:mt-2 sm:line-clamp-3 sm:min-h-20 sm:text-base">
                 {produto.description}
               </p>
-              <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <p className="text-2xl font-bold text-green-700 sm:text-3xl">
+              <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:mt-5 sm:gap-x-3">
+                <p className="text-xl font-bold text-green-700 sm:text-3xl">
                   R$ {produto.price.toFixed(2)}
                 </p>
-                <p className="text-base text-gray-500 line-through">
+                <p className="text-sm text-gray-500 line-through sm:text-base">
                   De R$ {produto.precoOriginal.toFixed(2)}
                 </p>
               </div>
               <Link
                 to={`/produto/${produto.id}`}
-                className="mt-5 inline-flex min-h-11 w-fit items-center justify-center rounded-lg bg-green-700 px-5 py-2.5 font-semibold text-white transition hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
+                className="mt-3 inline-flex min-h-10 w-fit items-center justify-center rounded-lg bg-green-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:mt-5 sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-base"
               >
                 Aproveitar oferta
               </Link>
